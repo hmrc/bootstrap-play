@@ -1,7 +1,8 @@
 ## Changes
 
-### Version 10.9.0
-- Minor dependency upgrades including Play, Scala and Jackson
+### Version 11.0.0
+- Adds support for the CSP `report-to` directive
+- Removes the insecure `http:` scheme from the default CSP policy
 
 ### Version 10.8.0
 - Adds a Logback `TurboFilter` to suppress Play's misleading: `Logger configuration in conf files is deprecated and has no effect` warning log. Play no longer uses these config keys, but bootstrap's `LoggerModule` still reads and applies them, so config-driven log levels continue to work on MDTP.
