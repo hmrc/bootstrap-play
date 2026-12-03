@@ -1,5 +1,9 @@
 ## Changes
 
+### Version 11.0.0
+- Adds support for the CSP `report-to` directive for browsers which support `report-to`, `report-uri` will no longer be used. This will change the format of CSP reports in Kibana.
+- Removes the insecure `http:` scheme from the default CSP policy
+
 ### Version 10.9.0
 - Minor dependency upgrades including Play, Scala and Jackson
 
