@@ -1,7 +1,7 @@
 val scala2_13 = "2.13.18"
 val scala3    = "3.3.9"
 
-ThisBuild / majorVersion     := 11
+ThisBuild / majorVersion     := 10
 ThisBuild / isPublicArtefact := true
 ThisBuild / scalaVersion     := scala2_13
 ThisBuild / scalacOptions    ++= Seq("-feature")
