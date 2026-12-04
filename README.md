@@ -413,9 +413,11 @@ play.filters.csp.directives {
   object-src = 'none'
   base-uri = 'none'
   report-uri: ${csp-report-host}"/content-security-policy-reports/"${appName}
+  report-to: "csp-reporting-endpoint"
 }
 
 csp-report-host: "http://localhost:8861"
+csp-reporting-endpoint: ${csp-report-host}"/content-security-policy-reports/report-to/"${appName}
 ```
 Note that there are some changes to the default CSP in the next major update to bootstrap-play version 11, so expect the default configuration to change when upgrading.
 
