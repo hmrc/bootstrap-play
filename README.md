@@ -274,7 +274,7 @@ Without encryption, the session data will be sent and stored in **plaintext**, w
 
 ## RedirectUrl
 
-Urls provided as query parameters (redirect urls, callbacks etc.) should be modelled with `RedirecUrl`. This allows configuration of allowed destinations and helps prevent Open Redirects.
+Urls provided as query parameters (redirect urls, callbacks etc.) should be modelled with `RedirectUrl`. This allows configuration of allowed destinations and helps prevent Open Redirects.
 
 e.g.
 
