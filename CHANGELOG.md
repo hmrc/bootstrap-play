@@ -1,5 +1,8 @@
 ## Changes
 
+### Version 10.10.0
+- Minor dependency upgrades to address vulnerabilities
+
 ### Version 10.9.0
 - Minor dependency upgrades including Play, Scala and Jackson
 

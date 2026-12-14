@@ -5,7 +5,8 @@ object LibDependencies {
   private val akkaVersion       = "2.6.21"
   private val pekkoVersion      = "1.0.3"
   private val dropwizardVersion = "4.2.40"
-  private val jacksonVersion    = "2.22.3"
+  private val jacksonVersion    = "2.22.4"
+  private val logbackVersion    = "1.6.5"
 
   def common(playSuffix: String) =
     Seq(
@@ -28,9 +29,13 @@ object LibDependencies {
       "com.vladsch.flexmark"    %  "flexmark-all"               % "0.64.8"       % Test,
       "org.scalatestplus"       %% "scalacheck-1-17"            % "3.2.18.0"     % Test,
       "org.wiremock"            %  "wiremock"                   % "3.13.2"        % Test
-    ) ++
-    //  jackson overrides (mitigates several CVEs including CVE-2025-52999)
-     Seq(
+    ) ++ playSecurityOverrides ++ logbackSecurityOverrides
+
+  //  overrides to pin patched versions of dependencies pulled in by Play to address CVEs
+  private def playSecurityOverrides =
+    Seq(
+      "com.google.guava"                 %  "guava"                          % "33.8.0-jre",
+      "at.yawk.lz4"                      %  "lz4-java"                       % "1.12.1",
       "com.fasterxml.jackson.core"       %  "jackson-annotations"            % "2.22",  // jackson-annotations uses a different versioning scheme to other jackson dependencies
       "com.fasterxml.jackson.core"       %  "jackson-core"                   % jacksonVersion,
       "com.fasterxml.jackson.core"       %  "jackson-databind"               % jacksonVersion,
@@ -41,6 +46,12 @@ object LibDependencies {
       "com.fasterxml.jackson.module"     %% "jackson-module-scala"           % jacksonVersion
     )
 
+  // overrides to pin patched version of logback-classic to mitigate CVE-2026-104721 and keep logback-core on the same version.
+  private def logbackSecurityOverrides =
+    Seq(
+      "ch.qos.logback" % "logback-classic" % logbackVersion,
+      "ch.qos.logback" % "logback-core"    % logbackVersion
+    )
 
   def backend(playSuffix: String) =
     common(playSuffix)
@@ -80,7 +91,7 @@ object LibDependencies {
       "org.scalatestplus.play"  %% "scalatestplus-play"         % scalaTestPlusPlayVersion(playSuffix) % Test,
       "org.scalatest"           %% "scalatest"                  % "3.2.20"      % Test,
       "com.vladsch.flexmark"    %  "flexmark-all"               % "0.64.8"      % Test
-    )
+    ) ++ playSecurityOverrides ++ logbackSecurityOverrides.map(_ % Test)
 
   private def playVersion(playSuffix: String) =
     playSuffix match {
